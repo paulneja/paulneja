@@ -1,0 +1,47 @@
+name: Build profile
+
+on:
+  schedule:
+    - cron: "41 3 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - lab
+    paths:
+      - "build/**"
+      - .github/workflows/profile.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-build-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Build
+        run: |
+          python3 build/fetch.py data.json
+          python3 build/make.py data.json dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish
+        run: |
+          cd dist
+          git init -q -b "$OUT"
+          git config user.name "Paulneja"
+          git config user.email "207793167+paulneja@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Update profile assets"
+          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$OUT"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OUT: ${{ github.ref_name == 'main' && 'output' || 'lab-output' }}
