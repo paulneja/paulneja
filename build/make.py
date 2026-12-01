@@ -59,7 +59,7 @@ def panel(w, h, p, inset=6, glow=None):
                + f'<rect x="{inset + .5}" y="{inset + .5}" width="{w - 2 * inset - 1}" height="{h - 2 * inset - 1}" rx="13.5" fill="none" stroke="{p["grid"]}" stroke-width="1.5"/>')
 
 
-LFPS = 12
+LFPS = 24
 
 
 def loop(name, dur, fn):
