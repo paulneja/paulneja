@@ -1,0 +1,130 @@
+[
+ [
+  {
+   "name": "hero",
+   "width": 100.0,
+   "href": null,
+   "alt": "paulneja. Kernels, boot chains and software for machines too small to run them."
+  }
+ ],
+ [
+  {
+   "name": "links-l",
+   "width": 25.299,
+   "href": null,
+   "alt": ""
+  },
+  {
+   "name": "link-mail",
+   "width": 16.866,
+   "href": "mailto:paulnejacontacto@gmail.com",
+   "alt": "Email"
+  },
+  {
+   "name": "link-web",
+   "width": 19.617,
+   "href": "https://paulnejaweb.duckdns.org/",
+   "alt": "Website"
+  },
+  {
+   "name": "link-x",
+   "width": 12.919,
+   "href": "https://x.com/Paulnejadev",
+   "alt": "X"
+  },
+  {
+   "name": "links-r",
+   "width": 25.299,
+   "href": null,
+   "alt": ""
+  }
+ ],
+ [
+  {
+   "name": "about",
+   "width": 100.0,
+   "href": null,
+   "alt": "About me. Linux on chips that have no MMU. Kernels, drivers and boot chains. Android and desktop apps with Material and glass"
+  }
+ ],
+ [
+  {
+   "name": "projects-top",
+   "width": 100.0,
+   "href": null,
+   "alt": ""
+  },
+  {
+   "name": "featured",
+   "width": 100.0,
+   "href": "https://github.com/paulneja/Linux-on-esp32-S3",
+   "alt": "Linux on the ESP32-S3. Real Linux on the chip's Xtensa cores, not emulated. WiFi, SSH, Bash and fork() without an MMU."
+  },
+  {
+   "name": "card-linux-esp32s3",
+   "width": 50.0,
+   "href": "https://github.com/paulneja/linux-esp32s3",
+   "alt": "linux-esp32s3. The kernel tree behind it: platform code, drivers and NOMMU fork() for the S3."
+  },
+  {
+   "name": "card-zevory-linux",
+   "width": 50.0,
+   "href": "https://github.com/paulneja/Zevory-Linux",
+   "alt": "Zevory-Linux. Kernel, initramfs, boot and install backend for Zevory Linux."
+  },
+  {
+   "name": "card-syscage",
+   "width": 50.0,
+   "href": "https://github.com/paulneja/Syscage",
+   "alt": "Syscage. Bare metal sandbox in plain Bash for watching untrusted Linux binaries run."
+  },
+  {
+   "name": "card-quorvi-launcher",
+   "width": 50.0,
+   "href": "https://github.com/paulneja/Quorvi-Launcher",
+   "alt": "Quorvi-Launcher. Android launcher with liquid glass, an optional AI agent and a real Unix terminal."
+  },
+  {
+   "name": "card-vitrilyr",
+   "width": 50.0,
+   "href": "https://github.com/paulneja/vitrilyr",
+   "alt": "vitrilyr. Synced Spotify lyrics as a glass overlay on Linux, for Wayland and X11."
+  },
+  {
+   "name": "card-archdroid",
+   "width": 50.0,
+   "href": "https://github.com/paulneja/Archdroid",
+   "alt": "Archdroid. Arch Linux ARM on rooted Android, with a desktop, backups and mount controls."
+  },
+  {
+   "name": "projects-bottom",
+   "width": 100.0,
+   "href": null,
+   "alt": ""
+  }
+ ],
+ [
+  {
+   "name": "stack",
+   "width": 100.0,
+   "href": null,
+   "alt": "Tech stack. C, Rust, Kotlin, Python, Bash, Arch Linux, ESP32, QEMU, Android, Docker, GitHub Actions, Git"
+  }
+ ],
+ [
+  {
+   "name": "activity",
+   "width": 100.0,
+   "href": null,
+   "alt": "Stars, contributions, the last 21 days, languages and streak"
+  }
+ ],
+ [
+  {
+   "name": "footer",
+   "width": 100.0,
+   "href": null,
+   "alt": ""
+  }
+ ]
+]
