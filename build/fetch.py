@@ -5,18 +5,20 @@ LOGIN = os.environ.get("PROFILE_LOGIN", "paulneja")
 QUERY = """
 query($login: String!) {
   user(login: $login) {
+    avatarUrl(size: 256)
     followers { totalCount }
     contributionsCollection {
       contributionCalendar {
         totalContributions
-        weeks { contributionDays { date contributionCount weekday } }
+        weeks { contributionDays { date contributionCount } }
       }
     }
     repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false) {
+      totalCount
       nodes {
-        name description stargazerCount forkCount pushedAt
+        name description stargazerCount
         primaryLanguage { name }
-        latestRelease { tagName publishedAt }
+        languages(first: 20) { edges { size node { name } } }
       }
     }
   }
@@ -39,24 +41,22 @@ def main(out):
         sys.exit(json.dumps(body["errors"]))
     user = body["data"]["user"]
     cal = user["contributionsCollection"]["contributionCalendar"]
-    days = [d for w in cal["weeks"] for d in w["contributionDays"]]
+    repos = user["repositories"]
     data = {
         "login": LOGIN,
+        "avatar": user["avatarUrl"],
         "followers": user["followers"]["totalCount"],
-        "contributions": {
-            "total": cal["totalContributions"],
-            "days": [[d["date"], d["contributionCount"]] for d in days],
-        },
+        "public_repos": repos["totalCount"],
+        "contributions": cal["totalContributions"],
+        "weeks": [[[d["date"], d["contributionCount"]] for d in w["contributionDays"]] for w in cal["weeks"]],
         "repos": {
             r["name"]: {
                 "description": r["description"],
                 "stars": r["stargazerCount"],
-                "forks": r["forkCount"],
                 "language": (r["primaryLanguage"] or {}).get("name"),
-                "pushed": r["pushedAt"],
-                "release": (r["latestRelease"] or {}).get("tagName"),
+                "languages": {e["node"]["name"]: e["size"] for e in r["languages"]["edges"]},
             }
-            for r in user["repositories"]["nodes"]
+            for r in repos["nodes"]
         },
     }
     with open(out, "w") as f:

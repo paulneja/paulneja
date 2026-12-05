@@ -1,0 +1,2 @@
+Brand icons from Simple Icons (https://simpleicons.org), CC0 1.0.
+UI icons from Material Symbols, Apache License 2.0, see fonts/LICENSE-MaterialSymbols.txt.
