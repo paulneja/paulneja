@@ -1,31 +1,24 @@
 #!/usr/bin/env python3
-import sys
+import html, json, sys
 
-import make
+layout_path = sys.argv[1] if len(sys.argv) > 1 else "dist/layout.json"
+BASE = sys.argv[2] if len(sys.argv) > 2 else "https://raw.githubusercontent.com/paulneja/paulneja/output"
 
-BASE = sys.argv[1] if len(sys.argv) > 1 else "https://raw.githubusercontent.com/paulneja/paulneja/output"
-GH = "https://github.com/paulneja"
+with open(layout_path) as f:
+    layout = json.load(f)
 
+blocks = []
+for group in layout:
+    out, line = [], 0.0
+    for p in group:
+        tag = f'<img src="{BASE}/{p["name"]}.svg" width="{p["width"]:g}%" align="top" alt="{html.escape(p["alt"])}">'
+        if p["href"]:
+            tag = f'<a href="{p["href"]}">{tag}</a>'
+        out.append(tag)
+        line += p["width"]
+        if line > 99.9 and p is not group[-1]:
+            out.append("<br>")
+            line = 0.0
+    blocks.append(f'<p align="center">{"".join(out)}</p>')
 
-def img(name, w, alt):
-    return f'<img src="{BASE}/{name}.svg" width="{w}" align="top" alt="{alt}">'
-
-
-def link(href, inner):
-    return f'<a href="{href}">{inner}</a>'
-
-
-name, tag = make.PROFILE["name"], make.PROFILE["tagline"]
-buttons = "".join(link(href, img(f"link-{kind}", make.button_width(label), label))
-                  for kind, label, href in make.PROFILE["links"])
-cards = [link(f"{GH}/{n}", img(f"card-{n.lower()}", 418, f"{n}. {d}")) for n, d in make.CARDS]
-rows = "\n".join(f'<p align="center">{a}{b}</p>' for a, b in zip(cards[0::2], cards[1::2]))
-repo, title, desc = make.FEATURED
-
-print(f'''<p align="center">{img("header", 836, f"{name}. {tag}")}</p>
-
-<p align="center">{buttons}</p>
-
-<p align="center">{link(f"{GH}/{repo}", img("featured", 836, f"{title}. {desc}"))}</p>
-
-{rows}''')
+print("\n\n".join(blocks))
