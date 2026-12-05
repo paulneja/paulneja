@@ -429,9 +429,9 @@ def projects(repos):
     body.append("</g>")
     out.append(("featured", doc(W, FH + 12, "".join(body)), W, f"https://github.com/paulneja/{FEATURED[0]}", f"{FEATURED[1]}. {FEATURED[2]}"))
     for i, (name, desc) in enumerate(CARDS):
-        out.append((f"card-{name.lower()}", card(i, name, desc, repos.get(name, {})), W / 2,
+        out.append((f"card-{name.lower()}", card(i, name, desc, repos.get(name, {}), i >= len(CARDS) - 2), W / 2,
                     f"https://github.com/paulneja/{name}", f"{name}. {desc}"))
-    out.append(("projects-bottom", doc(W, 16, f'<rect y="-60" width="{W}" height="76" rx="32" class="f-s0"/>'), W, None, ""))
+    out.append(("projects-bottom", doc(W, 32, f'<rect y="-60" width="{W}" height="92" rx="32" class="f-s0"/>'), W, None, ""))
     return out
 
 
@@ -440,8 +440,9 @@ SETS = [["cookie9", "clover", "sunny"], ["gem", "flower", "square"], ["burst", "
         ["square", "cookie9", "flower"], ["flower", "sunny", "gem"], ["clover", "burst", "cookie9"]]
 
 
-def card(i, name, desc, repo):
-    w, H, ch = W // 2, 168, 156
+def card(i, name, desc, repo, last=False):
+    w, ch = W // 2, 156
+    H = ch if last else ch + 12
     left = i % 2 == 0
     x0 = 24 if left else 6
     cw = w - 30
