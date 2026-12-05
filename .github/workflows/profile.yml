@@ -28,8 +28,10 @@ jobs:
 
       - name: Build
         run: |
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install -q pillow fonttools
           python3 build/fetch.py data.json
-          python3 build/make.py data.json dist
+          /tmp/venv/bin/python build/make.py data.json dist
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

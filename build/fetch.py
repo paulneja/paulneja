@@ -5,13 +5,7 @@ LOGIN = os.environ.get("PROFILE_LOGIN", "paulneja")
 QUERY = """
 query($login: String!) {
   user(login: $login) {
-    followers { totalCount }
-    contributionsCollection {
-      contributionCalendar {
-        totalContributions
-        weeks { contributionDays { date contributionCount weekday } }
-      }
-    }
+    avatarUrl(size: 256)
     repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false) {
       nodes {
         name description stargazerCount forkCount pushedAt
@@ -38,15 +32,9 @@ def main(out):
     if body.get("errors"):
         sys.exit(json.dumps(body["errors"]))
     user = body["data"]["user"]
-    cal = user["contributionsCollection"]["contributionCalendar"]
-    days = [d for w in cal["weeks"] for d in w["contributionDays"]]
     data = {
         "login": LOGIN,
-        "followers": user["followers"]["totalCount"],
-        "contributions": {
-            "total": cal["totalContributions"],
-            "days": [[d["date"], d["contributionCount"]] for d in days],
-        },
+        "avatar": user["avatarUrl"],
         "repos": {
             r["name"]: {
                 "description": r["description"],
