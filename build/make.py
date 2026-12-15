@@ -16,7 +16,7 @@ PROFILE = {
     "tagline": "Kernels, boot chains and software for machines too small to run them.",
     "links": [
         ("mail", "Email", "mailto:paulnejacontacto@gmail.com"),
-        ("web", "Website", "https://paulnejaweb.duckdns.org/"),
+        ("discord", "Discord", "https://discord.com/users/1043524905116905482"),
         ("x", "X", "https://x.com/Paulnejadev"),
     ],
 }
@@ -359,12 +359,12 @@ def links():
     for i, (kind, label, href) in enumerate(PROFILE["links"]):
         filled = i == 0
         bg, fg = ("p", "op") if filled else ("sc", "osc")
-        ico = "s-x" if kind == "x" else ("m-mail" if kind == "mail" else "m-language")
+        ico = {"x": "s-x", "mail": "m-mail", "discord": "s-discord"}.get(kind, "m-language")
         bw = round(FACE["b"].width(label, 17) + 84)
         w = bw + 12
         body = (f'<rect width="{w}" height="{H}" class="f-s0"/>'
                 f'<g class="pop"{delay(.1 + i * .08)}><rect x="6" y="16" width="{bw}" height="56" rx="28" class="f-{bg}"/>'
-                + icon(ico, 6 + 34, 44, 22 if kind != "x" else 18, f"f-{fg}")
+                + icon(ico, 6 + 34, 44, 18 if kind == "x" else (20 if kind == "discord" else 22), f"f-{fg}")
                 + text(6 + 56, 50, label, 17, f"f-{fg}", "b") + "</g>")
         pieces.append((f"link-{kind}", doc(w, H, body), w, href, label))
     side = (W - sum(p[2] for p in pieces)) / 2
